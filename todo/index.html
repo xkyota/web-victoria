@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="lv">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Uzdevumu saraksts</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main>
+			<a href="../index.html">← Uz sākumlapu</a>
+			<h1>Uzdevumu saraksts</h1>
+			<label for="jauns">Jauns uzdevums</label>
+			<div class="ievade">
+				<input type="text" id="jauns" />
+				<button type="button" id="pievienot">Pievienot</button>
+			</div>
+			<p id="zina" role="status"></p>
+			<p id="skaits">Uzdevumi: 0</p>
+			<ul id="saraksts"></ul>
+			<button type="button" id="dzest-izdaritos">Dzēst izdarītos</button>
+		</main>
+
+		<!-- Script is at body end, so HTML elements already exist when it runs. -->
+		<script src="script.js"></script>
+	</body>
+</html>
