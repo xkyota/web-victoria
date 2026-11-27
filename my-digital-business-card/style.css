@@ -1,0 +1,382 @@
+body {
+	margin: 0;
+	padding: 0;
+
+	background-color: white;
+	font-family: Arial, Helvetica, sans-serif;
+	color: rgb(51, 51, 51);
+}
+
+main {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 20px;
+	background-color: #1a5fb4;
+	color: white;
+	padding: 25px;
+	text-align: center;
+}
+
+.profile-photo {
+	display: block;
+	width: 160px;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+
+/* N5: When img is inline, auto margins do not center it like a block. */
+
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* N5 old rule:
+nav li {
+	display: inline-block;
+	margin: 0 12px;
+}
+N6: HTML spaces between li do not add gap in flex. Now gap makes space.
+*/
+
+/* N6 test: nav ul { width: 500px; }
+flex-start puts items at start. center puts them in middle.
+space-between puts free space between items.
+space-around puts space on both sides of each item, half space at ends.
+Without free space these values can look same. Width 500px can give room.
+*/
+
+.izcelts {
+	display: inline-block;
+	width: 200px;
+	height: 40px;
+	font-weight: bold;
+}
+
+/* N5: Inline span ignores width and height. Inline-block uses 200px and 40px.
+Block examples on page: main, section, p.
+Inline examples on page: normal a, i, br.
+Block starts new line, width/height work, auto width fills parent.
+Inline stays in text line, width/height do not work, width is its content.
+Inline-block stays in line, width/height work, auto width is its content.
+*/
+
+footer {
+	background-color: rgb(33, 37, 41);
+	color: white;
+	padding: 25px;
+	margin-top: 30px;
+}
+
+header h2,
+footer h2 {
+	color: white;
+}
+
+footer label {
+	color: white;
+	display: block;
+}
+
+/* N5 old form rules, now flex does same width:
+footer form input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 320px;
+	margin-bottom: 15px;
+	padding: 5px;
+}
+footer form button {
+	display: block;
+	padding: 8px 16px;
+}
+*/
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 300px;
+}
+
+form input,
+form textarea {
+	min-width: 0;
+	box-sizing: border-box;
+	padding: 5px;
+	font: inherit;
+}
+
+form textarea {
+	resize: vertical;
+}
+
+form button {
+	align-self: flex-start;
+	padding: 8px 16px;
+}
+
+/* N6: In column, stretch makes fields same width without width rule.
+Button also stretches, so align-self: flex-start keeps its own width.
+*/
+
+h1,
+h2,
+h3 {
+	font-family: "Times New Roman", Georgia, serif;
+	font-weight: bold;
+}
+
+h1 {
+	font-size: 2rem;
+	color: blue;
+}
+
+h2 {
+	font-size: 1.5rem;
+	color: green;
+}
+
+h2 {
+	color: #9a4a00;
+}
+
+/* N3: Both h2 rules have same weight. Last color wins, it is dark orange.
+.underline and header h2 are more specific, so they can win over h2.
+N4: White text on blue is about 6.29:1. Body text on white is 12.63:1.
+Dark orange is used so heading on white is also easy to read.
+*/
+
+p {
+	line-height: 1.6;
+}
+
+section {
+	border: 2px solid #1a5fb4;
+	border-radius: 10px;
+	padding: 20px;
+	margin: 20px 0;
+}
+
+.underline {
+	text-decoration: underline;
+	color: green;
+}
+
+.virsraksts {
+	color: green;
+}
+
+#galvenais-virsraksts {
+	font-size: clamp(1.75rem, 8vw, 2.5rem);
+	color: white;
+}
+
+/* N3: Same h1 has blue from element, green from class, white from ID.
+ID is more strong than class and element, so white wins.
+*/
+
+nav a:link,
+nav a:visited {
+	color: white;
+	text-decoration: none;
+	font-weight: bold;
+}
+
+nav a:hover {
+	color: lightyellow;
+	text-decoration: underline;
+}
+
+input[type="email"] {
+	background-color: lightblue;
+	border: 2px solid blue;
+	padding: 5px;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+}
+
+th,
+td {
+	border: 1px solid black;
+	padding: 8px;
+	text-align: left;
+}
+
+tr:nth-child(even) {
+	background-color: #eeeeee;
+}
+
+aside {
+	margin-top: 25px;
+	padding: 15px;
+	background-color: #f1f1f1;
+}
+
+.kartite {
+	width: 280px;
+	max-width: 100%;
+	padding: 15px;
+	border: 4px solid #1a5fb4;
+	box-sizing: border-box;
+	background-color: white;
+}
+
+/* N4: With content-box total width is 280 + 15 + 15 + 4 + 4 = 318px.
+With border-box total is 280px. Content is 280 - 30 - 8 = 242px.
+*/
+
+.vizitkarte {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 20px;
+	max-width: 100%;
+	padding: 15px;
+	box-sizing: border-box;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	margin-bottom: 20px;
+}
+
+.vizitkarte div {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+.poga {
+	display: inline-block;
+	background-color: #1a5fb4;
+	color: white;
+	padding: 8px 16px;
+	border-radius: 4px;
+	text-decoration: none;
+}
+
+/* N6: In row, justify-content moves left/right, align-items moves up/down.
+stretch can stretch image height if height is auto. flex-start puts it at top.
+center keeps image and text in middle on cross axis.
+flex: 1 1 220px means grow 1, shrink 1, start size 220px.
+160px photo + 20px gap + 220px text need 400px inside card.
+At 390px there is less room, so flex-wrap puts text on next line.
+In column main axis is vertical, cross axis is horizontal.
+justify-content works on main axis, align-items works on cross axis.
+*/
+
+footer a:link,
+footer a:visited {
+	color: white;
+}
+
+ul {
+	list-style: none;
+}
+
+/* N5 test, both elements are visible again:
+.tech-stack { display: none; }
+aside { visibility: hidden; }
+display: none removes element and its space.
+visibility: hidden hides element but its space stays.
+*/
+
+.galerija {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 8px;
+}
+
+.galerija img {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+/* N7 first test: grid-template-columns: repeat(4, 1fr);
+Grid makes new rows itself when next image has no room in current row.
+200px 200px 200px 200px needs 824px with gaps, too much for 390px screen.
+2fr 1fr 1fr 1fr shares free room as 2:1:1:1. repeat(4, 1fr) shares it equal.
+fr divides free space after fixed sizes and gaps.
+4/3 gives same shape. Without cover portrait photo can look squeezed.
+cover keeps photo proportions and cuts off parts outside its box.
+150px is minimum column width, 1fr can grow with free room.
+Calculated columns for this layout: 1280px = 5, 600px = 3, 390px = 1.
+With only 2 photos, auto-fit closes empty tracks and photos grow.
+auto-fill keeps empty tracks, so 2 photos stay in smaller columns.
+For test use auto-fill, then return auto-fit and all photos.
+Other photos fill free cells around .liela, starting in first row.
+Flexbox cannot directly span same item across two grid rows and columns.
+Nav, business card and form use flex, they arrange items in one direction.
+Gallery uses grid, it arranges rows and columns together.
+*/
+
+/* N8: With viewport, expected innerWidth at phone width 390 is 390.
+Without viewport a mobile browser can use about 980px, page looks small.
+Exact value depends on browser, it is not a measured result here.
+At 320px old fixed card and big gallery item could make page too wide.
+Calculated .kartite width: 320px screen = 236px, 1280px screen = 280px.
+Its max-width stops card being wider than section content.
+rem follows browser default font size. px headings keep fixed size.
+8vw is 102.4px at 1280 and 25.6px at 320.
+clamp uses minimum 1.75rem, wanted 8vw, maximum 2.5rem.
+
+Part       | Without media              | Why media is needed
+Card       | flex-wrap and max-width    | no extra rule needed
+Gallery    | auto-fit counts columns    | big photo only on wider screen
+Navigation | flex-wrap allows new line  | phone needs exactly 2 columns
+Headings   | rem and clamp change size  | no extra rule needed
+
+Check screen widths 320, 390, 768 and 1280 in browser before publish.
+Numbers above are CSS calculations, not DevTools measurements.
+*/
+
+@media (max-width: 600px) {
+	nav {
+		width: 100%;
+	}
+
+	nav ul {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 8px;
+	}
+
+	nav a {
+		display: block;
+		text-align: center;
+		padding: 8px;
+	}
+}
+
+/* N8: max-width rule works at 600px and smaller, including 390px.
+min-width rule works at 600px and larger, including 1280px.
+Styles outside media are base for small screen. This is mobile-first.
+*/
+
+@media (min-width: 600px) {
+	.galerija .liela {
+		grid-column: 1 / 3;
+		grid-row: 1 / 3;
+		height: 100%;
+	}
+}
