@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="lv">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Hobiju saraksts</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main>
+			<a href="../index.html">← Uz sākumlapu</a>
+			<h1>Hobiju saraksts</h1>
+			<label for="jauns">Jauns hobijs</label>
+			<div class="ievade">
+				<input type="text" id="jauns" />
+				<button type="button" id="pievienot">Pievienot</button>
+			</div>
+			<p id="zina" role="status"></p>
+			<div class="pogas">
+				<button type="button" id="jaukt">Sajaukt</button>
+				<button type="button" id="kartot">Kārtot A–Z</button>
+			</div>
+			<p id="skaits">Hobiji: 0</p>
+			<ul id="saraksts"></ul>
+		</main>
+
+		<script src="script.js"></script>
+	</body>
+</html>
