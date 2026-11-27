@@ -13,6 +13,7 @@ Vietne: https://xkyota.github.io/web-victoria/
 - `vizitkarte/` - business card, N1.
 - `my-digital-business-card/` - profile, N2-N8.
 - `todo/` - task list, N11.
+- `hobiji/` - hobby list, N12.
 - `melnraksti/` - draft files.
 
 Open `index.html` in a browser.
